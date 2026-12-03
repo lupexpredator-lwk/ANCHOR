@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ANCHOR | Education</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root { --ink:#252a31; --muted:#737983; --blue:#5576dc; --pale:#eef3ff; --line:#e6e9ef; --wash:#f7f9fc; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:#fff; font-family:"DM Sans",sans-serif; }
+    img { display:block; width:100%; }
+    a { color:inherit; text-decoration:none; }
+    .container { width:min(1120px,calc(100% - 48px)); margin:auto; }
+    .nav { height:76px; display:flex; align-items:center; justify-content:space-between; }
+    .brand { display:flex; align-items:center; gap:8px; font-family:"Manrope",sans-serif; font-weight:800; letter-spacing:.02em; }
+    .brand-mark { width:34px; height:34px; border:3px solid var(--blue); border-radius:50%; position:relative; display:inline-grid; place-items:center; color:var(--blue); }
+    .brand-mark:before { content:""; width:12px; height:12px; border:2px solid var(--blue); border-top:0; border-radius:0 0 10px 10px; position:absolute; bottom:-7px; }
+    .brand-mark:after { content:""; width:3px; height:24px; background:var(--blue); position:absolute; }
+    .brand small { display:block; font-size:9px; line-height:1; letter-spacing:.16em; color:#7c8491; }
+    .brand span:last-child { line-height:1.1; }
+    .nav-links { display:flex; align-items:center; gap:34px; font-size:14px; }
+    .nav-links a { color:#626976; }
+    .nav-links a:hover { color:var(--blue); }
+    .nav .button { background:#30343b; color:white; padding:11px 18px; border-radius:8px; }
+    .hero { text-align:center; padding:48px 0 20px; }
+    .hero .eyebrow { color:#6f91de; font-size:17px; margin:0 0 4px; }
+    h1,h2,h3 { font-family:"Manrope",sans-serif; margin-top:0; }
+    .hero h1 { font-size:44px; line-height:1.12; margin:0 0 10px; letter-spacing:-1.5px; }
+    .hero h1 span { color:var(--blue); }
+    .hero p { color:#858b95; font-size:13px; margin:0 auto 18px; }
+    .dark-button { display:inline-block; background:#2d3035; color:white; border-radius:7px; font-size:12px; font-weight:700; padding:11px 18px; }
+    .student-strip { height:270px; display:grid; grid-template-columns:repeat(5,1fr); gap:18px; align-items:center; margin:28px 0 12px; overflow:hidden; }
+    .student-strip img { height:220px; object-fit:cover; border-radius:12px; }
+    .student-strip img:nth-child(1), .student-strip img:nth-child(5) { height:190px; opacity:.95; }
+    .student-strip img:nth-child(2), .student-strip img:nth-child(4) { height:205px; }
+    .trust { text-align:center; padding:10px 0 38px; }
+    .trust p { font-size:10px; text-transform:uppercase; color:#858b95; font-weight:700; letter-spacing:.06em; }
+    .flags { display:flex; justify-content:center; gap:22px; color:#5d6571; font-size:12px; }
+    .flag { width:24px; height:16px; border-radius:2px; box-shadow:0 1px 3px #ddd; display:inline-block; }
+    .section { padding:64px 0; }
+    .section-head { text-align:center; margin-bottom:30px; }
+    .section-head h2 { font-size:28px; margin:0 0 5px; letter-spacing:-.7px; }
+    .section-head p { color:#969ba4; font-size:11px; margin:0; }
+    .learning-grid { width:min(760px,100%); margin:auto; display:grid; grid-template-columns:1fr 1fr 1fr; grid-template-rows:155px 155px; gap:16px; }
+    .learning-card { background:var(--wash); border:1px solid #edf0f4; border-radius:10px; padding:20px; display:flex; flex-direction:column; justify-content:flex-end; overflow:hidden; position:relative; }
+    .learning-card.feature { grid-row:1/3; grid-column:2; padding:0; justify-content:flex-end; background-size:cover; background-position:center; }
+    .learning-card.feature:after { content:""; position:absolute; inset:55% 0 0; background:linear-gradient(transparent,rgba(26,25,22,.75)); }
+    .learning-card.feature h3,.learning-card.feature p { position:absolute; z-index:1; left:18px; right:18px; color:white; }
+    .learning-card.feature h3 { bottom:35px; }
+    .learning-card.feature p { bottom:12px; font-size:9px; opacity:.9; }
+    .learning-card h3 { font-size:12px; margin:0 0 6px; }
+    .learning-card p { color:#7d8490; font-size:9px; margin:0; line-height:1.5; }
+    .learning-card .icon { position:absolute; top:17px; left:18px; width:25px; height:25px; border-radius:7px; background:#fff; display:grid; place-items:center; color:#6d76b4; font-weight:700; }
+    .learning-card.pink { background:#f7d3e1; } .learning-card.lime { background:#cfeac2; }
+    .learning-card.wide { grid-column:1; grid-row:2; background-image:linear-gradient(90deg,rgba(255,255,255,.25),rgba(255,255,255,.25)),url("https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=700&q=80"); background-size:cover; }
+    .steps { background:#fbfcfe; }
+    .steps-grid { width:min(700px,100%); margin:auto; display:grid; gap:18px; }
+    .step { min-height:170px; display:grid; grid-template-columns:1fr 1fr; align-items:center; border:1px solid #edf0f4; border-radius:10px; background:white; padding:18px 28px; }
+    .step:nth-child(2) { grid-template-columns:1fr 1fr; }
+    .step-content { display:flex; align-items:flex-start; gap:10px; }
+    .step-dot { width:7px; height:7px; border-radius:50%; background:#bdc9ef; margin-top:6px; }
+    .step h3 { font-size:15px; margin:0 0 8px; }
+    .step p { color:#969ba4; font-size:9px; max-width:180px; }
+    .step img { height:130px; object-fit:cover; border-radius:8px; }
+    .step:nth-child(2) img { order:-1; }
+    .future { background:linear-gradient(180deg,#fff 0%,#fbfcff 100%); position:relative; overflow:hidden; }
+    .photo-strip { position:absolute; left:-50px; right:-50px; top:55px; height:190px; display:flex; justify-content:space-between; align-items:center; opacity:.9; pointer-events:none; }
+    .photo-strip img { width:150px; height:150px; object-fit:cover; transform:skewY(-6deg); border-radius:8px; }
+    .pricing-card { width:min(430px,90%); margin:30px auto 0; background:white; border:1px solid #eef0f4; box-shadow:0 18px 45px rgba(53,66,100,.10); border-radius:12px; padding:24px; position:relative; z-index:2; }
+    .pricing-card h3 { text-align:center; font-size:16px; }
+    .pill { position:absolute; right:20px; top:18px; background:var(--blue); color:white; border-radius:20px; font-size:8px; padding:6px 10px; }
+    .price { color:#777; font-size:11px; margin:14px 0 16px; }
+    .price strong { color:var(--ink); font-size:28px; }
+    .benefits { border-top:1px solid #eef0f4; padding-top:14px; display:grid; gap:8px; }
+    .benefit { display:flex; gap:8px; font-size:10px; color:#777d87; }
+    .check { color:var(--blue); }
+    .pricing-card .dark-button { width:100%; text-align:center; background:var(--blue); margin-top:18px; padding:13px; }
+    .contact { background:#f8faff; }
+    .contact-grid { width:min(780px,100%); margin:32px auto 0; display:grid; grid-template-columns:.8fr 1.2fr; gap:22px; align-items:center; }
+    .contact-photo { height:280px; border-radius:140px 140px 20px 20px; background:url("https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=700&q=80") center/cover; }
+    .form-card { background:white; border:1px solid #edf0f4; border-radius:12px; padding:20px; box-shadow:0 10px 30px rgba(70,82,120,.06); }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    label { display:block; color:#555b66; font-size:9px; font-weight:700; margin-bottom:6px; }
+    input,textarea { width:100%; border:1px solid #edf0f4; background:#fafbfc; border-radius:6px; padding:10px; font:inherit; font-size:10px; outline:none; }
+    textarea { height:70px; resize:none; }
+    .chips { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0; }
+    .chip { border:1px solid #dfe3ea; border-radius:14px; padding:5px 8px; font-size:8px; }
+    .form-card .dark-button { width:100%; text-align:center; background:var(--blue); margin-top:8px; border:0; }
+    footer { background:#fff; }
+    .footer-main { display:grid; grid-template-columns:1.5fr 1fr 1fr 1.5fr; gap:40px; padding:50px 0 30px; }
+    .footer-main p { color:#969ba4; font-size:10px; line-height:1.7; }
+    .footer-main h4 { font-size:11px; margin:0 0 12px; }
+    .footer-main a { display:block; color:#8c929c; font-size:10px; margin:7px 0; }
+    .footer-bottom { border-top:1px solid #edf0f4; color:#9da2aa; font-size:9px; padding:18px 0; display:flex; justify-content:space-between; }
+    @media(max-width:760px) {
+      .container { width:min(100% - 32px,1120px); }
+      .nav-links a:not(.button) { display:none; } .nav-links { gap:0; }
+      .hero { padding-top:30px; } .hero h1 { font-size:34px; }
+      .student-strip { grid-template-columns:repeat(3,1fr); height:220px; } .student-strip img:nth-child(n+4) { display:none; } .student-strip img { height:170px!important; }
+      .learning-grid { grid-template-columns:1fr 1fr; grid-template-rows:150px 150px 150px; } .learning-card.feature { grid-column:1/3; grid-row:1; } .learning-card.wide { grid-column:1/3; grid-row:3; }
+      .step { grid-template-columns:1fr; gap:12px; } .step:nth-child(2) img { order:0; }
+      .photo-strip { display:none; } .pricing-card { margin-top:10px; }
+      .contact-grid { grid-template-columns:1fr; } .contact-photo { height:230px; max-width:360px; width:100%; margin:auto; }
+      .footer-main { grid-template-columns:1fr 1fr; } .footer-main > div:first-child { grid-column:1/3; }
+    }
+  </style>
+</head>
+<body>
+  <header class="container">
+    <nav class="nav">
+      <a class="brand" href="index.html"><span class="brand-mark"></span><span>ANCHOR<small>LEARN WITH PURPOSE</small></span></a>
+      <div class="nav-links"><a class="active" href="index.html">Home</a><a href="aboutus.html">About</a><a href="available,guides.html">Courses</a><a href="benefitiary.html">Community</a><a class="nav-button" href="contactus.html">Contact</a></div>
+    </nav>
+  </header>
+  <main>
+    <section class="hero page-header">
+      <div class="container">
+        <p class="eyebrow">Empowering Minds with</p>
+        <h1>Quality <span>Online</span> Education</h1>
+        <p>Engaging lessons and trusted support for every learner, at every stage of growth.</p>
+        <a class="dark-button" href="#services">Explore Free Videos</a>
+        <div class="student-strip">
+          <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=600&q=85" alt="Student in class">
+          <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=600&q=85" alt="Child learning online">
+          <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=600&q=85" alt="Student with books">
+          <img src="https://images.unsplash.com/photo-1584697964154-3c1c23e7f3c3?auto=format&fit=crop&w=600&q=85" alt="Online tutor">
+          <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=600&q=85" alt="Learner in a school">
+        </div>
+        <div class="trust"><p>Trusted by students across</p><div class="flags"><span class="flag" style="background:linear-gradient(#ed1c24 0 33%,#fff 33% 66%,#ed1c24 66%)"></span><span class="flag" style="background:#fff;border:1px solid #ddd"></span><span class="flag" style="background:linear-gradient(90deg,#d80621 33%,#fff 33% 66%,#d80621 66%)"></span><span class="flag" style="background:linear-gradient(#ffce00 50%,#002395 50%)"></span></div></div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head"><h2>Designed for Every Learning Style</h2><p>Tracks. Learn. Find the perfect way to begin.</p></div>
+        <div class="learning-grid">
+          <article class="learning-card"><span class="icon">▣</span><h3>Math Adventures</h3><p>Build confidence through guided practice.</p></article>
+          <article class="learning-card feature" style="background-image:url('https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=700&q=85')"><h3>Reading & Writing</h3><p>Discover stories and develop strong communication.</p></article>
+          <article class="learning-card pink"><span class="icon">▤</span><h3>Reading & Phonics</h3><p>Learn the foundations of language.</p></article>
+          <article class="learning-card wide"><h3>Creative Corner</h3><p>Grow curiosity and share ideas.</p></article>
+          <article class="learning-card lime"><span class="icon">♙</span><h3>Science Explorers</h3><p>Discover how the world around us works.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section steps">
+      <div class="container">
+        <div class="section-head"><h2>Get started in <span style="color:var(--blue)">3 easy steps</span></h2><p>A simple, guided onboarding experience.</p></div>
+        <div class="steps-grid">
+          <article class="step"><div class="step-content"><span class="step-dot"></span><div><h3>Submit Your Details</h3><p>Tell us about your goals and interests.</p></div></div><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=700&q=80" alt="Planning session"></article>
+          <article class="step"><div class="step-content"><span class="step-dot"></span><div><h3>Match With Tutor</h3><p>We connect you with the right learning guide.</p></div></div><img src="https://images.unsplash.com/photo-1580894732444-8ecded7900cd?auto=format&fit=crop&w=700&q=80" alt="Online tutor"></article>
+          <article class="step"><div class="step-content"><span class="step-dot"></span><div><h3>Start Learning Live</h3><p>Join interactive lessons and build progress.</p></div></div><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=700&q=80" alt="Students learning together"></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section future" id="about">
+      <div class="container">
+        <div class="photo-strip"><img src="https://images.unsplash.com/photo-1531545514256-b1400bc00f31?auto=format&fit=crop&w=500&q=80" alt=""><img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=500&q=80" alt=""><img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=500&q=80" alt=""><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=500&q=80" alt=""></div>
+        <div class="section-head"><p style="color:var(--blue);text-transform:uppercase">Get Started Today</p><h2>Invest in Your Future</h2><p>Simple pricing, flexible learning and trusted support.</p></div>
+        <article class="pricing-card"><span class="pill">Most Popular</span><h3>One-to-One Online Tutoring</h3><div class="price">Starting from<br><strong>$15</strong> / hour</div><div class="benefits"><span class="benefit"><b class="check">✓</b> Personalized learning plan</span><span class="benefit"><b class="check">✓</b> Flexible scheduling</span><span class="benefit"><b class="check">✓</b> Live support with a qualified tutor</span><span class="benefit"><b class="check">✓</b> Progress updates and resources</span></div><a class="dark-button" href="contactus.html">Interested? Contact Us</a></article>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="container">
+        <div class="section-head"><p style="color:var(--blue);text-transform:uppercase">Get in Touch</p><h2>Have Questions? <span style="color:var(--blue)">Let's Talk</span></h2><p>We'd love to learn more about your goals and how ANCHOR can help.</p></div>
+        <div class="contact-grid">
+          <div class="contact-photo"></div>
+          <form class="form-card">
+            <div class="form-row"><div><label>Full Name</label><input placeholder="John Doe"></div><div><label>Email Address</label><input type="email" placeholder="john@example.com"></div></div>
+            <div class="chips"><span class="chip">Beginner</span><span class="chip">Intermediate</span><span class="chip">Advanced</span><span class="chip">Math</span><span class="chip">Science</span></div>
+            <div class="form-row"><div><label>Subject</label><input placeholder="Choose a subject"></div><div><label>Difficulty</label><input placeholder="Select level"></div></div>
+            <div style="margin-top:12px"><label>Tell us about your needs</label><textarea></textarea></div>
+            <button type="button" class="dark-button">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container footer-main">
+      <div><a class="brand" href="#"><span class="brand-mark"></span><span>ANCHOR<small>LEARN WITH PURPOSE</small></span></a><p>Helping learners build confidence and achieve more through focused, trusted support.</p></div>
+      <div><h4>Quick Links</h4><a href="aboutus.html">About Us</a><a href="available,guides.html">Courses</a><a href="benefitiary.html">Community</a><a href="contactus.html">Contact</a></div>
+      <div><h4>More</h4><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div>
+      <div><h4>Support</h4><p>Email: hello@anchor.education<br>Phone: +1 555 123 4567</p></div>
+    </div>
+    <div class="container footer-bottom"><span>© 2026 ANCHOR. All rights reserved.</span><span>Designed for better learning.</span></div>
+  </footer>
+</body>
+</html>
